@@ -11,18 +11,19 @@ WIXFILES = "https://26fd8a8f-f622-4c5b-9d08-6b32d90d27cd.filesusr.com/ugd/"
 WORK = [
     dict(slug="ask-first-log-it-right", href="/work/ask-first-log-it-right/", featured=True,
          title="Ask First, Log It Right", kind="Concept project",
-         tags=["Sales enablement", "CRM training"],
+         tags=["Sales and CRM training", "ILT/VILT and self-paced"],
          headline="Turning sales conversations into CRM insight",
          goal="To give sales managers deals they can coach and forecast from a rep's first month.",
-         summary="Ask First, Log It Right: a scenario-based onboarding course that teaches new sales reps to run better discovery calls and log them in HubSpot. Includes a branching call simulation, two job aids and a 30-day reinforcement plan.",
-         thumb="/assets/img/northpeak-cover.svg", cover="/assets/img/northpeak-cover.svg",
+         summary="Ask First, Log It Right: onboarding that teaches new sales reps to run better discovery calls and log them in HubSpot. It runs self-paced or blended, with a branching call simulation, a 30-minute live session (facilitator guide, slides and workbook) and an evaluation plan.",
+         thumb="/assets/img/northpeak-cover.jpg", cover="/assets/img/northpeak-cover.jpg",
          cover_alt="Ask First, Log It Right course title screen",
          links=[("Open the course", "https://ask-first-log-it-right.pages.dev/"),
-                ("Play the call simulation", "https://ask-first-log-it-right.pages.dev/story/story.html")],
-         meta=[("Role", "Needs analysis, action mapping, scenario writing, development"),
+                ("Play the call simulation", "https://ask-first-log-it-right.pages.dev/story/story.html"),
+                ("See the live session", "https://ask-first-log-it-right.pages.dev/?path=blended#day2")],
+         meta=[("Role", "Needs analysis, scenario writing, ILT/VILT design, development"),
                ("Audience", "New Account Executives at a B2B SaaS company, first 30 days"),
-               ("Format", "~20 min self-paced course, simulation, video, job aids"),
-               ("Tools", "Storyline 360 · HubSpot · HTML/CSS/JS · Cloudflare Pages")]),
+               ("Format", "Self-paced or blended: simulation, 30-min live session, video, job aids"),
+               ("Tools", "Storyline 360 · HubSpot · PowerPoint · Word · HTML/CSS/JS")]),
     dict(slug="satellica-client-education", href="/work/satellica-client-education/", featured=True,
          title="Satellica Client Education", kind="Work project",
          tags=["Customer education", "AI workflows"],
@@ -163,34 +164,48 @@ CASE_BODIES["ask-first-log-it-right"] = (
           "<li>Map the decision: the steps and who signs.</li><li>Then pitch, and book a dated next step.</li>"
           "<li>Log facts, not guesses, in a five-line note before the next meeting.</li></ul>")
     + sec("03 · Constraints", "Short, realistic, and honest about the tool",
-          "<ul><li><b>About 20 minutes.</b> New reps are in back-to-back onboarding; anything longer gets skipped.</li>"
+          "<ul><li><b>Short blocks only.</b> New reps are in back-to-back onboarding, so the work is split across days and the live session is capped at 30 minutes.</li>"
+          "<li><b>Not every team has an instructor.</b> The course has to work without a live class.</li>"
           "<li><b>HubSpot changes its labels often.</b> The walkthrough teaches the intent of each step so it survives UI changes.</li>"
           "<li><b>No real customer data.</b> Northpeak, Brightloom and every character are fictional.</li></ul>")
-    + sec("04 · Key decisions", "Three choices that shaped the experience", decisions([
+    + sec("04 · Key decisions", "Four choices that shaped the experience", decisions([
         ("Train the conversation and the record together",
          "The notes a learner earns in the call simulation are the exact fields they log in HubSpot afterward. Good questions unlock notes; pitching early costs trust and leaves fields empty.",
          "Why: separate \"sales skills\" and \"CRM training\" courses teach two habits that never connect. Here the CRM record is the consequence of the conversation."),
         ("Model, then practice, then transfer",
-         "Learners first read an expert call where every question is tagged with the SPICED field it fills. Then they play the rep in a branching Storyline call with Dana. Finally they read a new call with a different buyer, with the rep's private guesses mixed in, and write the record from scratch.",
-         "Why: worked examples lower the load for novices, and a fresh scenario checks whether the skill transfers instead of the answers being memorized."),
+         "Learners first read an expert call where every question is tagged with the SPICED field it fills. Then they play the rep in a branching Storyline call with Dana. On Day 2 they write the record for a new buyer, and on Day 5 they do it again for another one without help.",
+         "Why: worked examples lower the load for novices, and new buyers check whether the skill transfers, and the gap makes reps recall it instead of repeating it."),
+        ("Let teams choose self-paced or blended",
+         "Only Day 2 changes. Reps either write the record on their own and check it against a model, or join a live session and fix it with feedback from a partner and an instructor. Both paths use the same call and the same seven-point score.",
+         "Why: live time is expensive, so it goes to the one task that gains most from other people: writing a record and having someone question it. Shared scoring also lets the two paths be compared."),
         ("Put the support where the work happens",
          "Two one-page job aids (a discovery cheat sheet and a HubSpot quick reference), if-then plans for the next three calls, and a 30-day plan with weekly manager reviews.",
          "Why: much of what reps learn fades without use. A reference at the moment of need and a manager checking real calls keep the habit alive."),
     ]))
-    + sec("05 · The solution", "A 20-minute path from why to back on the job",
-          """<div class="flow"><div><span class="k">Start here</span><b>Why calls go wrong</b><span>Two records, seven behaviors, SPICED.</span></div>
-<div><span class="k">Part 1</span><b>The discovery call</b><span>Expert model, then a branching call simulation.</span></div>
-<div><span class="k">Part 2</span><b>Log it in HubSpot</b><span>2:41 walkthrough, five steps, write a record yourself.</span></div>
-<div><span class="k">Part 3 + job</span><b>Quick reference &amp; 30 days</b><span>Job aids, if-then plan, manager reviews, knowledge check.</span></div></div>
-<figure class="fig"><video controls preload="none" playsinline src="https://ask-first-log-it-right.pages.dev/media/hubspot-walkthrough.mp4"></video><figcaption>HubSpot walkthrough (2 min 41 s): create the contact, log the call with a SPICED note, set a dated task. Fictional demo data.</figcaption></figure>
+    + sec("05 · The solution", "One skill, practiced over 30 days",
+          """<div class="flow"><div><span class="k">Day 1</span><b>The discovery call</b><span>Two records, SPICED, then a branching call simulation.</span></div>
+<div><span class="k">Day 2</span><b>Write the record</b><span>On your own or in a live session. Then log it in HubSpot.</span></div>
+<div><span class="k">Day 5</span><b>Write it again</b><span>New buyer, no help, then a knowledge check.</span></div>
+<div><span class="k">Days 6 to 30</span><b>Back on the job</b><span>Job aids, if-then plans, weekly manager reviews.</span></div></div>
+<figure class="fig"><video controls preload="none" playsinline poster="https://ask-first-log-it-right.pages.dev/media/hubspot-walkthrough-poster.jpg" src="https://ask-first-log-it-right.pages.dev/media/hubspot-walkthrough.mp4"></video><figcaption>HubSpot walkthrough (2 min 41 s): create the contact, log the call with a SPICED note, set a dated task. Fictional demo data.</figcaption></figure>
 <p>The Storyline simulation tracks trust, best answers and unlocked notes in variables, so every ending reflects the choices the learner made. The course site itself is custom HTML, CSS and JavaScript on Cloudflare Pages, with progress tracking and a scored knowledge check.</p>""")
-    + sec("06 · Measurement", "An evaluation plan tied to the sales manager's numbers",
-          """<div class="stats"><div><b>~40% → 70%</b><span>discovery calls logged with a complete SPICED note, by day 30</span></div>
+    + sec("06 · The live session", "A 30-minute class any instructor can pick up",
+          """<p>The session works on a video call or in a classroom. Reps hear a new buyer once, write the full record alone, compare it with a partner and fix it before they leave. Writing the record gets the biggest share of the time.</p>
+<p>I wrote the facilitator guide for someone who has never seen the course. Each activity fits on a page: what to do, what to say, what reps may answer and how to reply, and a plan for when the audio fails or time runs short. Slide numbers and workbook pages match throughout.</p>""")
+    + fig("/assets/img/f-crm-guide.jpg", "Facilitator guide: one activity, with timing, script, likely answers and backup plans.")
+    + '<div class="figs">' + fig("/assets/img/f-crm-slides.jpg", "Slides: instructions reps can follow at a glance.") + fig("/assets/img/f-crm-workbook.jpg", "Participant workbook: space for notes, then the record.") + "</div>"
+    + '<div class="links"><a class="btn" href="https://ask-first-log-it-right.pages.dev/downloads/facilitator-guide.pdf">Facilitator guide (PDF) &#8599;</a><a class="btn" href="https://ask-first-log-it-right.pages.dev/downloads/slides.pdf">Slides (PDF) &#8599;</a><a class="btn" href="https://ask-first-log-it-right.pages.dev/downloads/participant-workbook.pdf">Workbook (PDF) &#8599;</a></div>'
+    + sec("07 · Measurement", "Four levels, with the same yardstick for both paths",
+          """<p>The plan follows the Kirkpatrick Model. Completion is tracked too, but only to show who took part.</p>
+<ul><li><b>Reaction:</b> three quick questions at the end of Day 2.</li><li><b>Learning:</b> two written records, each scored out of seven.</li>
+<li><b>Behavior:</b> the manager scores one real HubSpot record a week with the same seven points, and listens to one call.</li>
+<li><b>Results:</b> discovery-to-demo conversion, compared with the quarter before.</li></ul>
+<div class="stats"><div><b>~40% → 70%</b><span>discovery calls logged with a complete SPICED note, by day 30</span></div>
 <div><b>22% → 30%</b><span>discovery-to-demo conversion for new reps, within one quarter</span></div></div>
 <div class="callout info"><b>Note</b>These targets come from a fictional stakeholder intake written for this concept project. They are an evaluation plan, not measured results.</div>
-<p>Behavior is checked on real calls: in week 1 the manager reviews one recorded call against a four-line scorecard (questions, pain, critical event and decision, CRM note), then one call clip and one HubSpot record each week until day 30.</p>""")
-    + sec("07 · What I'd do next", "Test it with real reps",
-          "<p>Pilot with a small cohort of new hires, compare their CRM completeness with the previous cohort, and listen to which simulation choices people get wrong most often. Those are the moments to rewrite first.</p>")
+<p>Follow-up practice comes back on days 5, 14, 30 and 60, with less help each time.</p>""")
+    + sec("08 · What I'd do next", "Pilot both paths with real reps",
+          "<p>I'd split a small group of new hires between the two paths, have everyone write one record before Day 1, and compare how far each group improves by Day 5 and day 30. I'd also note which simulation choices people get wrong most often and where the live session runs long. Those are the parts to rewrite first.</p>")
 )
 
 CASE_BODIES["ai-ethics-investigation-lab"] = (
